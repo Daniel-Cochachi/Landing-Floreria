@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Pedido Recibido! | Florería Élite</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .success-page {
+            padding: 15rem 0;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 5rem;
+            color: #25D366;
+            margin-bottom: 2rem;
+        }
+
+        .success-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--soft-pink);
+            padding: 4rem;
+            border-radius: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .success-page {
+                padding: 10rem 0;
+            }
+
+            .success-card {
+                padding: 3rem 1.5rem;
+                width: 90%;
+            }
+
+            .success-icon {
+                font-size: 4rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="Logo"></a>
+        </div>
+    </nav>
+
+    <main class="success-page">
+        <div class="container">
+            <div class="success-card reveal active">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h1 style="font-family: var(--font-heading); margin-bottom: 1rem;">¡Gracias por tu compra!</h1>
+                <p style="font-size: 1.2rem; color: #555; margin-bottom: 3rem;">
+                    Hemos recibido tu pedido correctamente. Nuestro equipo se pondrá en contacto contigo muy pronto para
+                    coordinar la entrega.
+                </p>
+                <a href="index.html" class="btn btn-primary">Volver al Inicio</a>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

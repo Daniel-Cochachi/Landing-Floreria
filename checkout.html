@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra | Florería Élite</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .checkout-page {
+            padding: 10rem 0 5rem;
+            background: #fff;
+            min-height: 100vh;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 4rem;
+        }
+
+        .checkout-form-box {
+            background: var(--soft-pink);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .summary-box {
+            background: #f9f9f9;
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid #eee;
+        }
+
+        .checkout-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            color: var(--primary-color);
+        }
+
+        .form-group-checkout {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+        }
+
+        /* Responsive Checkout */
+        @media (max-width: 968px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .checkout-page {
+                padding: 8rem 0 3.5rem;
+            }
+
+            .checkout-form-box,
+            .summary-box {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-title {
+                font-size: 2rem;
+            }
+
+            .checkout-form-box,
+            .summary-box {
+                padding: 1.5rem;
+                border-radius: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar scrolled">
+        <div class="container">
+            <a href="index.html" class="logo"><img src="images/logo.jpg" alt="Logo"></a>
+            <a href="index.html" style="color: white;"><i class="fas fa-arrow-left"></i> Volver a la Tienda</a>
+        </div>
+    </nav>
+
+    <main class="checkout-page">
+        <div class="container">
+            <h1 class="about-title" style="text-align: center; margin-bottom: 4rem;">Finalizar tu Pedido</h1>
+
+            <div id="checkout-container">
+                <div class="checkout-grid">
+                    <div class="checkout-form-box">
+                        <h2 style="margin-bottom: 2rem;">Datos de Envío</h2>
+                        <form id="order-form">
+                            <div class="form-group-checkout">
+                                <label class="form-label">Nombre Completo</label>
+                                <input type="text" id="cust-name" class="form-control" required
+                                    placeholder="Juan Pérez">
+                            </div>
+                            <div class="form-group-checkout">
+                                <label class="form-label">Dirección de Entrega</label>
+                                <input type="text" id="cust-address" class="form-control" required
+                                    placeholder="Av. Siempre Viva 123">
+                            </div>
+                            <div class="form-group-checkout">
+                                <label class="form-label">Teléfono de Contacto</label>
+                                <input type="tel" id="cust-phone" class="form-control" required
+                                    placeholder="999 999 999">
+                            </div>
+                            <div class="form-group-checkout">
+                                <label class="form-label">Notas Adicionales (Opcional)</label>
+                                <textarea id="cust-notes" class="form-control"
+                                    placeholder="Alguna instrucción especial..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary"
+                                style="width: 100%; margin-top: 2rem;">Realizar Pedido</button>
+                        </form>
+                    </div>
+
+                    <div class="summary-box">
+                        <h2 style="margin-bottom: 2rem;">Resumen</h2>
+                        <div id="summary-items">
+                            <!-- Injected by JS -->
+                        </div>
+                        <div class="total-row">
+                            <span>Total</span>
+                            <span id="final-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = JSON.parse(localStorage.getItem('floreria_cart')) || [];
+            const summaryContainer = document.getElementById('summary-items');
+            const finalTotal = document.getElementById('final-total');
+            const checkoutContainer = document.getElementById('checkout-container');
+
+            if (cart.length === 0) {
+                checkoutContainer.innerHTML = `
+                    <div style="text-align: center;">
+                        <h3>Tu carrito está vacío.</h3>
+                        <a href="index.html" class="btn btn-primary" style="margin-top: 2rem;">Ir de compras</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                const div = document.createElement('div');
+                div.classList.add('checkout-item');
+                div.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong>
+                        <p style="font-size: 0.9rem; color: #666;">${item.quantity} unidad(es)</p>
+                    </div>
+                    <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                `;
+                summaryContainer.appendChild(div);
+            });
+
+            finalTotal.innerText = `$${total.toFixed(2)}`;
+
+            document.getElementById('order-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Get Form Data
+                const name = document.getElementById('cust-name').value;
+                const address = document.getElementById('cust-address').value;
+                const phone = document.getElementById('cust-phone').value;
+                const notes = document.getElementById('cust-notes').value;
+
+                // Create Order Message for WhatsApp
+                let message = `*NUEVO PEDIDO - FLORERÍA ÉLITE*%0A%0A`;
+                message += `*Cliente:* ${name}%0A`;
+                message += `*Dirección:* ${address}%0A`;
+                message += `*Teléfono:* ${phone}%0A`;
+                if (notes) message += `*Notas:* ${notes}%0A`;
+                message += `%0A*PRODUCTOS:*%0A`;
+
+                cart.forEach(item => {
+                    message += `- ${item.quantity}x ${item.name} ($${(item.price * item.quantity).toFixed(2)})%0A`;
+                });
+
+                message += `%0A*TOTAL:* $${total.toFixed(2)}`;
+
+                // Your WhatsApp Number (Change this to yours!)
+                const myNumber = "51992530367";
+                const whatsappUrl = `https://wa.me/${myNumber}?text=${message}`;
+
+                // Clear cart and redirect
+                localStorage.removeItem('floreria_cart');
+
+                // Open WhatsApp and then go to success page
+                window.open(whatsappUrl, '_blank');
+                window.location.href = 'success.html';
+            });
+        });
+    </script>
+</body>
+
+</html>

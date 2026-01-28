@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florería Élite | Arreglos Florales Exclusivos</title>
+    <meta name="description"
+        content="Descubre la elegancia natural con nuestros arreglos florales exclusivos. Diseño premium y flores frescas para momentos inolvidables.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Tu Carrito</h3>
+            <button id="close-cart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            <!-- Items injected by JS -->
+            <p class="empty-msg">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-checkout" id="checkout-btn">Finalizar Compra</button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo"><img src="images/logo.jpg" alt="Logo"></a>
+
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <i class="fas fa-search" id="search-trigger"></i>
+                <div class="cart-icon-wrapper" id="open-cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="search-overlay">
+        <div class="search-container">
+            <button class="search-close" id="search-close"><i class="fas fa-times"></i></button>
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Buscar flores, ramos, eventos...">
+                <div class="search-line"></div>
+                <p class="search-hint">Escribe y presiona Enter para buscar o simplemente espera...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero" id="inicio">
+        <!-- Background Image -->
+        <img src="images/hero_background.png" alt="Arreglo floral elegante" class="hero-bg">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <span class="hero-subtitle">Arte Floral & Diseño</span>
+            <h1 class="hero-title">La Belleza de la <br><span>Naturaleza</span> en tu Hogar</h1>
+            <p style="margin-bottom: 2rem; font-size: 1.1rem; opacity: 0.9;">
+                Creamos experiencias visuales únicas con las flores más selectas del mundo.
+                Perfecto para bodas, eventos y regalos inolvidables.
+            </p>
+            <div class="hero-btns">
+                <a href="#productos" class="btn btn-primary">Ver Catálogo</a>
+                <a href="#contacto" class="btn btn-accent">Cotizar Ahora</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section id="productos" class="products reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Nuestra Selección</span>
+                <h2 class="section-title">Arreglos Exclusivos</h2>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-container">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="ramos">Ramos</button>
+                <button class="filter-btn" data-filter="centros">Centros</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card" data-category="ramos">
+                    <div class="product-image-box">
+                        <img src="images/productos/producto1.jpg" alt="Ramo Elegante">
+                        <div class="product-overlay">
+                            <button class="btn product-btn">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Ramos</span>
+                        <h3 class="product-title">Pasión Carmesí</h3>
+                        <span class="product-price">$85.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card" data-category="ramos">
+                    <div class="product-image-box">
+                        <img src="images/productos/producto2.jpg" alt="Caja de Rosas">
+                        <div class="product-overlay">
+                            <button class="btn product-btn">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">ramos</span>
+                        <h3 class="product-title">Caja de Lujo</h3>
+                        <span class="product-price">$120.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card" data-category="centros">
+                    <div class="product-image-box">
+                        <img src="images/productos/producto3.jpg" alt="Centro de Mesa">
+                        <div class="product-overlay">
+                            <button class="btn product-btn">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Centros</span>
+                        <h3 class="product-title">Elegancia Floral</h3>
+                        <span class="product-price">$95.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card" data-category="ramos">
+                    <div class="product-image-box">
+                        <img src="images/productos/producto4.jpg" alt="Ramo Primaveral">
+                        <div class="product-overlay">
+                            <button class="btn product-btn">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">ramos</span>
+                        <h3 class="product-title">Sueño Primaveral</h3>
+                        <span class="product-price">$75.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card" data-category="ramos">
+                    <div class="product-image-box">
+                        <img src="images/productos/producto5.jpg" alt="Arreglo en Caja">
+                        <div class="product-overlay">
+                            <button class="btn product-btn">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">ramos</span>
+                        <h3 class="product-title">Dulce Encuentro</h3>
+                        <span class="product-price">$110.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card" data-category="centros">
+                    <div class="product-image-box">
+                        <img src="images/productos/producto6.jpg" alt="Orquídea">
+                        <div class="product-overlay">
+                            <button class="btn product-btn">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Centros</span>
+                        <h3 class="product-title">Orquídea Imperial</h3>
+                        <span class="product-price">$150.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="product-card" data-category="ramos">
+                    <div class="product-image-box">
+                        <img src="images/productos/producto7.jpg" alt="Ramo Mixto">
+                        <div class="product-overlay">
+                            <button class="btn product-btn">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Ramos</span>
+                        <h3 class="product-title">Amanecer</h3>
+                        <span class="product-price">$65.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="product-card" data-category="ramos">
+                    <div class="product-image-box">
+                        <img src="images/productos/producto8.jpg" alt="Rosas Negras">
+                        <div class="product-overlay">
+                            <button class="btn product-btn">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">ramos</span>
+                        <h3 class="product-title">Misterio Nocturno</h3>
+                        <span class="product-price">$130.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 9 (WebP) -->
+                <div class="product-card" data-category="centros">
+                    <div class="product-image-box">
+                        <img src="images/productos/producto9.webp" alt="Tulipanes">
+                        <div class="product-overlay">
+                            <button class="btn product-btn">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">Centros</span>
+                        <h3 class="product-title">Jardín de Tulipanes</h3>
+                        <span class="product-price">$90.00</span>
+                    </div>
+                </div>
+
+                <!-- Product 10 -->
+                <div class="product-card" data-category="ramos">
+                    <div class="product-image-box">
+                        <img src="images/productos/producto10.jpg" alt="Ramo Silvestre">
+                        <div class="product-overlay">
+                            <button class="btn product-btn">Ver Detalles</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category">ramos</span>
+                        <h3 class="product-title">Esencia del Campo</h3>
+                        <span class="product-price">$70.00</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="nosotros" class="about reveal">
+        <div class="container">
+            <div class="about-content-wrapper">
+                <div class="about-image">
+                    <img src="images/about_us.png" alt="Nuestra Florista">
+                </div>
+                <div class="about-text">
+                    <span class="about-subtitle">Sobre Nosotros</span>
+                    <h2 class="about-title">Pasión por el <br>Arte Floral</h2>
+                    <p class="about-description">
+                        En Florería Élite, no solo vendemos flores; creamos emociones.
+                        Desde nuestros inicios, hemos cultivado un compromiso inquebrantable con la calidad y el diseño.
+                        Nuestros floristas expertos seleccionan cada tallo con cuidado para asegurar que tus momentos
+                        especiales sean verdaderamente inolvidables.
+                    </p>
+                    <a href="#contacto" class="btn btn-primary">Conoce Más</a>
+
+                    <div class="stats-container">
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Años de Exp.</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5k+</span>
+                            <span class="stat-label">Clientes Felices</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Frescura</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="services reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Lo que hacemos</span>
+                <h2 class="section-title">Nuestros Servicios Elites</h2>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <i class="fas fa-calendar-alt service-icon"></i>
+                    <h3 class="service-title">Eventos Corporativos</h3>
+                    <p class="service-description">
+                        Diseñamos atmósferas únicas para tus reuniones empresariales, aportando distinción y elegancia
+                        natural.
+                    </p>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <i class="fas fa-heart service-icon"></i>
+                    <h3 class="service-title">Bodas de Ensueño</h3>
+                    <p class="service-description">
+                        Creamos el escenario perfecto para tu gran día con arreglos florales personalizados que cuentan
+                        tu historia.
+                    </p>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <i class="fas fa-truck service-icon"></i>
+                    <h3 class="service-title">Entrega Express</h3>
+                    <p class="service-description">
+                        Llegamos a tiempo con las flores más frescas, garantizando que tu sorpresa sea perfecta en cada
+                        detalle.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials reveal">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Testimonios</span>
+                <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "La calidad de las flores es incomparable. Pedí un arreglo para mi boda y superaron todas mis
+                        expectativas."
+                    </p>
+                    <span class="testimonial-author">Lucía Fernández</span>
+                    <span class="testimonial-role">Novia Feliz</span>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "El servicio de entrega es impecable. Las flores llegaron frescas y con una presentación de
+                        lujo."
+                    </p>
+                    <span class="testimonial-author">Carlos Mendoza</span>
+                    <span class="testimonial-role">Cliente Recurrente</span>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "Sin duda la mejor florería de la ciudad. Sus diseños son verdaderas piezas de arte natural."
+                    </p>
+                    <span class="testimonial-author">Elena Rodríguez</span>
+                    <span class="testimonial-role">Diseñadora de Interiores</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact reveal">
+        <div class="container">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2 class="contact-title">Contáctanos</h2>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Av. Las Flores 123, Ciudad Jardín</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+1 234 567 890</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>contacto@floreriaelite.com</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter reveal">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2 class="newsletter-title">Únete a nuestro Club</h2>
+                <p>Recibe ofertas exclusivas y consejos para el cuidado de tus flores.</p>
+                <form class="newsletter-form">
+                    <input type="email" class="newsletter-input" placeholder="Tu correo electrónico">
+                    <button type="button" class="btn btn-accent">Suscribirse</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Florería <span>Élite</span>. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/1234567890" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Product Details Modal -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="close-modal">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="modal-image">
+                <img src="" alt="Product Image" id="modal-img">
+            </div>
+
+            <div class="modal-details">
+                <span class="modal-category" id="modal-category">Categoria</span>
+                <h2 class="modal-title" id="modal-title">Nombre del Producto</h2>
+                <span class="modal-price" id="modal-price">$0.00</span>
+                <p class="modal-description">
+                    Este exclusivo arreglo floral ha sido diseñado cuidadosamente por nuestros expertos floristas.
+                    Cada flor es seleccionada a mano para garantizar la máxima frescura y belleza.
+                    Perfecto para expresar tus sentimientos más sinceros en cualquier ocasión especial.
+                </p>
+                <div class="modal-actions">
+                    <button class="btn btn-primary">Añadir al Carrito</button>
+                    <button class="btn btn-accent"><i class="far fa-heart"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
